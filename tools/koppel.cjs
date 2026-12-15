@@ -61,7 +61,7 @@ function flClubs(html, land) {
 
 const slugVan = (s) => norm(s).replace(/ /g, "-");
 const csvVeld = (v) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-const KOLOMMEN = ["naam", "fotmob_id", "fotmob_naam", "football_logos", "zekerheid", "eigen_logo", "eigen_pagina"];
+const KOLOMMEN = require("./kolommen.cjs");
 
 (async () => {
   const poule = arg("--poule") ? require(path.resolve(arg("--poule"))) : { FOTMOB_TEAM_CODES: {}, FOTMOB_NAMES: {} };

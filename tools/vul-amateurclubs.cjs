@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, "..");
 const BESTAND = path.join(ROOT, "competities", "nederland", "amateurclubs.csv");
 const UA = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36" };
 const UA_FL = { "user-agent": "Mozilla/5.0 (voetbalpoule-logobank)" };
-const KOLOMMEN = ["naam", "fotmob_id", "fotmob_naam", "football_logos", "fl_naam", "zekerheid", "eigen_logo", "eigen_pagina", "logo", "logo_versie"];
+const KOLOMMEN = require("./kolommen.cjs");
 // Pagina's op football-logos.cc/netherlands/ die geen club zijn.
 const GEEN_CLUB = new Set(["netherlands-national-team-logo", "eredivisie", "eerste-divisie", "tweede-divisie", "knvb", "knvb-cup", "johan-cruijff-schaal", "netherlands", "netherlands-national-team", "keuken-kampioen-divisie", "vrouwen-eredivisie", "derde-divisie"]);
 const droog = process.argv.includes("--droog");

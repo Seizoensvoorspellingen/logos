@@ -32,8 +32,8 @@ const delen = landen.map(({ map, naam }) => {
     metLogo += rijen.filter((r) => r.logo).length;
     return `<details class="comp" data-standaard="${i === 0 ? 1 : 0}"${i === 0 ? " open" : ""}><summary><h3>${esc(compNaam(c.replace(".csv", ""), naam))} <small>(${rijen.length})</small></h3></summary><ul>${rijen.map((r) => {
       const logoLink = r.eigen_logo ? r.eigen_pagina || r.eigen_logo : r.football_logos ? `https://football-logos.cc/${r.football_logos}/` : "";
-      const links = [/^[0-9]+$/.test(r.fotmob_id) ? `<a href="https://www.fotmob.com/teams/${esc(r.fotmob_id)}">FotMob</a>` : "", logoLink ? `<a href="${esc(logoLink)}">logo</a>` : "geen logo gevonden"].filter(Boolean).join(" · ");
-      const zoek = [r.naam, r.fotmob_naam, r.fl_naam, naam].join(" ").toLowerCase();
+      const links = [/^[0-9]+$/.test(r.fotmob_id) ? `<a href="https://www.fotmob.com/teams/${esc(r.fotmob_id)}">FotMob</a>` : "", logoLink ? `<a href="${esc(logoLink)}">logo</a>` : "geen logo gevonden", r.uefa_id ? `UEFA ${esc(r.uefa_id)}` : "", r.espn_id ? `<a href="https://www.espn.com/soccer/club/_/id/${esc(r.espn_id)}">ESPN</a>` : ""].filter(Boolean).join(" · ");
+      const zoek = [r.naam, r.fotmob_naam, r.fl_naam, r.uefa_naam, naam].join(" ").toLowerCase();
       return `<li data-zoek="${esc(zoek)}" data-koppeling="${esc(r.zekerheid)}" class="${r.logo ? "" : "leeg"}">${r.logo ? `<img src="${esc(r.logo)}" data-groot="${esc(grootClub(r))}" alt="" loading="lazy" width="48" height="48">` : `<span class="geen">?</span>`}<span><b>${esc(r.naam)}</b><br><small>${links}</small></span></li>`;
     }).join("")}</ul></details>`;
   }).join("")}</details></section>`;
@@ -111,4 +111,12 @@ const index = { bijgewerkt: new Date().toISOString().slice(0, 10), clubs: {}, po
 for (const land of fs.readdirSync(path.join(ROOT, "competities"))) for (const c of fs.readdirSync(path.join(ROOT, "competities", land)).filter((x) => x.endsWith(".csv"))) for (const r of leesCsv(path.join(ROOT, "competities", land, c))) if (r.logo) index.clubs[r.fotmob_id] = grootClub(r).replace(/^bron[/]/, "");
 for (const r of pouleLogos) if (r.logo) index.poule[r.sleutel] = grootPoule(r).replace(/^bron[/]/, "");
 fs.writeFileSync(path.join(ROOT, "logos.json"), JSON.stringify(index));
+// codes.json (punt 28): per FotMob-code de code bij UEFA en bij ESPN (kolommen uefa_id en espn_id, tools/koppel-codes.cjs).
+// Het ophalen (voetbalpoule-ophalen, src/logobank.cjs) gebruikt dit voor de reservebronnen UEFA en ESPN.
+const codes = { bijgewerkt: index.bijgewerkt, uefa: {}, espn: {} };
+for (const land of fs.readdirSync(path.join(ROOT, "competities"))) for (const c of fs.readdirSync(path.join(ROOT, "competities", land)).filter((x) => x.endsWith(".csv"))) for (const r of leesCsv(path.join(ROOT, "competities", land, c))) {
+  if (r.uefa_id) codes.uefa[r.fotmob_id] = r.uefa_id;
+  if (r.espn_id) codes.espn[r.fotmob_id] = r.espn_id;
+}
+fs.writeFileSync(path.join(ROOT, "codes.json"), JSON.stringify(codes));
 console.log("index.html:", totaal, "clubs,", metLogo, "met logo");

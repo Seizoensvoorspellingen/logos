@@ -22,7 +22,7 @@ const PAUZE_MS = 400;
 const OVERIG = "overige-clubs.csv";
 // Extra competities naast de hoogste divisie (UEFA-landcode → FotMob-competitie). De Eerste divisie hoort bij de poule (KNVB Beker).
 const EXTRA = [{ code: "NED", competitie: { id: 111, name: "Eerste Divisie" } }];
-const KOLOMMEN = ["naam", "fotmob_id", "fotmob_naam", "football_logos", "fl_naam", "zekerheid", "eigen_logo", "eigen_pagina", "logo", "logo_versie"];
+const KOLOMMEN = require("./kolommen.cjs");
 const droog = process.argv.includes("--droog");
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
 

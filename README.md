@@ -14,10 +14,14 @@ Clublogo's: [football-logos.cc](https://football-logos.cc/). De logo's zijn eige
   - `zekerheid`: `zeker` (naam komt overeen), `nagekeken` (nagekeken door Claude), `handmatig` (zie `tools/correcties.json`) of `geen`
   - `eigen_logo`: een eigen bestand of link; gaat voor op football-logos.cc
   - `logo`: het logo in deze logobank (`logos/<fotmob_id>.webp`)
+  - `uefa_id`, `uefa_naam`: de club bij UEFA (vaste code over de seizoenen; leeg = nooit Europees gespeeld sinds 2005, of bewust leeg)
+  - `espn_id`, `espn_naam`: de club bij ESPN (alleen Nederlandse clubs uit de Eredivisie en de Eerste Divisie)
 - `logos/<fotmob_id>.webp`: het logo, WebP bijna-lossless (kwaliteit 60) 384×384 px.
 - `logos/rond/<fotmob_id>.webp` en `logos/poule/rond/<sleutel>.webp`: hetzelfde logo, zo nodig kleiner gemaakt en gecentreerd (kleinste cirkel om het zichtbare deel) zodat het helemaal en in het midden van een rondje staat (de poule toont logo's in een wit rondje). Maken: `node tools/maak-rond.cjs` na `tools/maak-overzicht.cjs` (alleen wat nieuw of gewijzigd is; `--alles` maakt alles opnieuw).
 - `bron/<land>/<slug>.webp`: de bron, de PNG van 1500×1500 px van football-logos.cc, lossless als WebP bewaard.
 - `tools/`: de scripts (`koppel.cjs`: competities ophalen bij FotMob en koppelen; `haal-logos.cjs`: logo's ophalen en omzetten).
+
+Elk hulpmiddel dat de CSV's schrijft, gebruikt de kolomlijst in `tools/kolommen.cjs`, zodat er geen kolom ongemerkt verdwijnt.
 
 Clubs worden nooit weggegooid. Een club die degradeert, gaat naar `competities/<land>/overige-clubs.csv`.
 
@@ -28,3 +32,12 @@ Clubs worden nooit weggegooid. Een club die degradeert, gaat naar `competities/<
 ## Korte namen
 
 `korte-namen.csv` (kolommen: fotmob_id, naam, korte_naam): de korte naam die de poule toont voor een club waarvan de volledige naam niet in een invulveld past (punt 15, Kalle, 20 november 2026). Een invulveld heeft op 12 px vet ±112 px ruimte voor tekst; namen die breder zijn (of minder dan ±3 px over hebben) krijgen een korte naam, die Kalle kiest. De FotMob-code koppelt de regel aan de club, ook als de naam verandert. De poule krijgt ze als `config.korteNamen` ({ "<team in de poule>": "<korte naam>" }), via `voetbalpoule-cloudflare/tools/punt15-korte-namen.mjs`. Bij elk nieuw seizoen: de teams van de poule nameten en voor nieuwe te lange namen Kalle om een korte naam vragen.
+
+## Codes bij UEFA en ESPN
+
+Voor de reservebronnen van het ophalen (punt 28, december 2026): als FotMob niet werkt, haalt de poule de Europese toernooien bij UEFA en de Eredivisie bij ESPN. Daarvoor heeft elke club naast zijn FotMob-code ook de code bij UEFA en (Nederlandse clubs) bij ESPN.
+
+- `node tools/koppel-codes.cjs [--droog] [--opnieuw]`: vult de lege kolommen `uefa_id`/`uefa_naam` en `espn_id`/`espn_naam`. Bronnen: de clubcoëfficiënten van UEFA per seizoen vanaf 2005 (elke club die Europees speelde, met vaste code) en de standen van de Eredivisie en de Eerste Divisie bij ESPN vanaf 2005. Koppelen gaat per land op de naam; alleen een eenduidige koppeling wordt geschreven. Twijfel komt in `tmp/codes-twijfel.json`, de automatische koppelingen met een niet precies gelijke naam in `tmp/codes-niet-exact.json`.
+- `tools/codes-correcties.json`: handmatige koppelingen per FotMob-code (`{ "uefa": "<code>", "espn": "<code>" }`, lege tekst = bewust geen); gaan voor.
+- `codes.json` (gemaakt door `tools/maak-overzicht.cjs`): per FotMob-code de UEFA- en ESPN-code; dit leest het ophalen.
+- Jaarlijks, na `tools/jaarlijks.cjs`: `node tools/koppel-codes.cjs` en `node tools/maak-overzicht.cjs`; elke club in de waardenlijsten van de Europese toernooien moet een UEFA-code hebben en elke Eredivisieclub een ESPN-code.

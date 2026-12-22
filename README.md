@@ -31,7 +31,7 @@ Clubs worden nooit weggegooid. Een club die degradeert, gaat naar `competities/<
 
 ## Korte namen
 
-`korte-namen.csv` (kolommen: fotmob_id, naam, korte_naam): de korte naam die de poule toont voor een club waarvan de volledige naam niet in een invulveld past (punt 15, Kalle, 20 november 2026). Een invulveld heeft op 12 px vet ±112 px ruimte voor tekst; namen die breder zijn (of minder dan ±3 px over hebben) krijgen een korte naam, die Kalle kiest. De FotMob-code koppelt de regel aan de club, ook als de naam verandert. De poule krijgt ze als `config.korteNamen` ({ "<team in de poule>": "<korte naam>" }), via `voetbalpoule-cloudflare/tools/punt15-korte-namen.mjs`. Bij elk nieuw seizoen: de teams van de poule nameten en voor nieuwe te lange namen Kalle om een korte naam vragen.
+`korte-namen.csv` (kolommen: fotmob_id, naam, korte_naam): de korte naam die de poule toont voor een club waarvan de volledige naam niet in een invulveld past (punt 15, Kalle, 20 november 2026). Een invulveld heeft op 12 px vet ±112 px ruimte voor tekst; namen die breder zijn (of minder dan ±3 px over hebben) krijgen een korte naam, die Kalle kiest. De FotMob-code koppelt de regel aan de club, ook als de naam verandert. De poule krijgt ze als `config.korteNamen` ({ "<team in de poule>": "<korte naam>" }), via `voetbalpoule-gedeeld/tools/punt15-korte-namen.mjs`. Bij elk nieuw seizoen: de teams van de poule nameten en voor nieuwe te lange namen Kalle om een korte naam vragen.
 
 ## Codes bij UEFA en ESPN
 

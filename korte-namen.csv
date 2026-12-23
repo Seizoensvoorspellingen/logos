@@ -14,7 +14,7 @@ fotmob_id,naam,korte_naam
 9789,Borussia Dortmund,Dortmund
 10260,Manchester United,Man. United
 9906,Atlético de Madrid,Atlético
-9754,Hapoel Beer Sheva,Hapoel
+9754,Hapoel Beer Sheva,H. Beer Sheva
 1395678,Epitsentr Kamianets-Podilskyi,FK Epitsentr
 2110,Racing FC Union Luxembourg,Racing
 9788,Borussia Mönchengladbach,M'Gladbach
@@ -26,7 +26,7 @@ fotmob_id,naam,korte_naam
 7953,FC Progrès Niederkorn,Niederkorn
 2194,Haverfordwest County,Hwlffordd
 560955,Briton Ferry Llansawel,Briton Ferry
-1068353,Dynamo Makhachkala,Dynamo
+1068353,Dynamo Makhachkala,Makhachkala
 2169,Dukla Banská Bystrica,Dukla Banská
 163540,Paide Linnameeskond,LM
 7929,Maccabi Petach Tikva,MPT
@@ -37,7 +37,7 @@ fotmob_id,naam,korte_naam
 2200,Airbus UK Broughton,Airbus UK
 2118,Zhetysu Taldykorgan,FC Zhetysu
 8666,Chornomorets Odesa,Chornomorets
-459591,Hapoel Jerusalem FC,Hapoel
+459591,Hapoel Jerusalem FC,H. Jerusalem
 205684,Bukovyna Chernivtsi,Bukovyna
 1854,St. Patrick's Athletic,St. Patrick's
 10071,Naftan Novopolotsk,FC Naftan
@@ -64,7 +64,7 @@ fotmob_id,naam,korte_naam
 9810,Eintracht Frankfurt,Eintracht
 2009441,Shkëndija Haraçinë,Shkëndija
 676141,Železničar Pančevo,FK Železničar
-1142489,Arsenal Dzerzhinsk,Arsenal
+1142489,Arsenal Dzerzhinsk,Dzerzhinsk
 10129,Lokomotiv Plovdiv,Lok. Plovdiv
 10203,Nottingham Forest,Nottingham
 673053,Harju Jalgpallikool,Harju JK
@@ -93,7 +93,7 @@ fotmob_id,naam,korte_naam
 2153,IJsselmeervogels,VVIJV
 2198,Caernarfon Town,Caernarfon
 2205,Limavady United,Limavady
-2216,Torpedo Kutaisi,Torpedo
+2216,Torpedo Kutaisi,FC Torpedo
 2539,Irtysh Pavlodar,Irtysj
 4063,Ballymena United,Ballymena
 4116,Almere City FC,Almere City
@@ -102,10 +102,10 @@ fotmob_id,naam,korte_naam
 4526,UN Käerjeng 97,UNK 97
 4548,F91 Dudelange,F91
 4639,Rijnsburgse Boys,RBB
-4662,Spartak Trnava,Spartak
+4662,Spartak Trnava,Trnava
 5769,Radomiak Radom,Radomiak
 6019,Slovan Bratislava,ŠK Slovan
-6193,Dinamo Batumi,Dinamo
+6193,Dinamo Batumi,FK Dinamo
 6417,Helmond Sport,Helmond
 6422,Fortuna Sittard,Fortuna
 6433,Go Ahead Eagles,GA Eagles
@@ -133,7 +133,7 @@ fotmob_id,naam,korte_naam
 8456,Manchester City,Man City
 8501,Brommapojkarna,Bromma
 8526,De Graafschap,Graafschap
-8594,Sparta Nijkerk,Sparta
+8594,Sparta Nijkerk,Sparta N.
 8614,Sparta Rotterdam,Sparta
 8643,Spartak Moscow,Spartak
 8673,Legia Warszawa,Legia
@@ -141,7 +141,7 @@ fotmob_id,naam,korte_naam
 8697,Werder Bremen,Werder
 9732,FC Argeș Pitesti,FC Argeș
 9738,Rapid București,Rapid
-9763,Dynamo Moscow,Dynamo
+9763,Dynamo Moscow,D. Moscow
 9791,Heracles Almelo,Heracles
 9803,Roda JC Kerkrade,Roda JC
 9823,Bayern München,Bayern
@@ -163,7 +163,7 @@ fotmob_id,naam,korte_naam
 10122,FK Velež Mostar,FK Velež
 10124,Radnik Bijeljina,Radnik
 10128,Lokomotiv Sofia,Loko Sofia
-10156,Dinamo Zagreb,Dinamo
+10156,Dinamo Zagreb,GNK Dinamo
 10180,Mladá Boleslav,MB
 10181,Hapoel Tel Aviv,HTA
 10217,ADO Den Haag,ADO
@@ -211,3 +211,5 @@ fotmob_id,naam,korte_naam
 2125,Kaisar Kyzylorda,Kaisar
 9728,Shakhtar Donetsk,Shakhtar
 439132,FK Kauno Žalgiris,Kauno Žalgiris
+4666,Víkingur,Víkingur Ó.
+6017,Víkingur,Víkingur R.
